@@ -1,4 +1,6 @@
 import gsap from 'gsap'
+import './work.js'
+import './clips.js'
 
 // ── Cursor-following profile photo ───────────────
 const trigger = document.getElementById('name-trigger')
@@ -71,7 +73,7 @@ if (emailCopy) {
 }
 
 // ── Entrance animations ───────────────────────────
-const items = gsap.utils.toArray('.experience-item')
+const items = gsap.utils.toArray('.experience-entry')
 
 // The links rather than the .list-header bar itself: that bar is sticky and
 // its is-stuck check reads getBoundingClientRect().top, which a transform
@@ -97,12 +99,18 @@ tl.to('.site-logo', { opacity: 1, y: 0, duration: 0.5 })
 
 // ── Section nav: scroll-spy active state ──────────
 const navLinks = document.querySelectorAll('.tab-btn')
-const sections = ['experience', 'stack', 'works']
+const sections = ['works', 'stack', 'side-quest', 'work-with-me', 'connect']
   .map((id) => document.getElementById(id))
   .filter(Boolean)
 
-// The Experience nav covers both the experience list and the stack section
-const navForSection = { experience: 'experience', stack: 'experience', works: 'works' }
+// Works also covers the stack, and Side Quest runs to the end of the page
+const navForSection = {
+  works: 'works',
+  stack: 'works',
+  'side-quest': 'side-quest',
+  'work-with-me': 'side-quest',
+  connect: 'side-quest',
+}
 
 function updateActiveNav() {
   const threshold = 120 // px below the sticky nav
@@ -123,24 +131,69 @@ function updateActiveNav() {
 window.addEventListener('scroll', updateActiveNav, { passive: true })
 updateActiveNav()
 
-// ── Lazy-load work images as they approach the viewport ──
-const lazyImages = document.querySelectorAll('img[data-src]')
-const imageObserver = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-      const img = entry.target
-      img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true })
+// ── Client work reel ──────────────────────────────
+// Hard cuts from one design to the next. Images load as the reel nears the
+// viewport; it only runs while on screen, and holds on hover.
+const reel = document.querySelector('.reel')
+
+if (reel) {
+  const CUT_MS = 1200
+  const items = [...reel.querySelectorAll('li')]
+  const ready = new Set()
+  let current = 0
+  let onScreen = false
+  let timer = 0
+
+  items[0].classList.add('is-current')
+
+  const loadReel = () => {
+    items.forEach((item) => {
+      const img = item.querySelector('img')
       img.src = img.dataset.src
       img.removeAttribute('data-src')
-      observer.unobserve(img)
+      // Decoded up front, so a cut never lands on a blank frame.
+      img.decode().then(() => ready.add(item), () => {})
     })
-  },
-  { rootMargin: '200px 0px' }
-)
-lazyImages.forEach((img) => imageObserver.observe(img))
+  }
 
-// ── FigJam-style cursors on the Works CTA tile ────
+  const cut = () => {
+    for (let step = 1; step < items.length; step++) {
+      const next = (current + step) % items.length
+      if (!ready.has(items[next])) continue
+      items[current].classList.remove('is-current')
+      items[next].classList.add('is-current')
+      current = next
+      return
+    }
+  }
+
+  const update = () => {
+    clearInterval(timer)
+    if (onScreen && !reel.matches(':hover')) timer = setInterval(cut, CUT_MS)
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // No cuts: the tile becomes a strip you scroll yourself.
+    reel.tabIndex = 0
+    reel.setAttribute('role', 'region')
+    reel.setAttribute('aria-label', 'Client work')
+  } else {
+    reel.addEventListener('pointerenter', update)
+    reel.addEventListener('pointerleave', update)
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    }).observe(reel)
+  }
+
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    loadReel()
+  }, { rootMargin: '600px 0px' }).observe(reel)
+}
+
+// ── FigJam-style cursors on the CTA tile ────
 const ctaTile = document.getElementById('works-cta')
 
 if (ctaTile) {

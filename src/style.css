@@ -336,83 +336,146 @@ main {
   color: var(--text-dim);
 }
 
-.works-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  width: 100%;
+/* ── Work with me: client reel + CTA ─────────── */
+.hire-intro {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-dim);
 }
 
-.work-item {
-  margin: 0;
+.hire-intro a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.hire {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reel,
+.hire-cta {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+}
+
+.reel {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
 
-.work-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* These carry data-src rather than src, and an img with no src collapses to
-     zero height in Safari even with width/height attributes — which shifts
-     every scroll measurement below it once the real image lands. Reserving
-     the box here keeps page height stable from first paint. */
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+/* Every design sits in the same cell; the current one is simply on. No fade. */
+.reel-track {
+  display: grid;
+  height: 100%;
+  list-style: none;
+}
+
+.reel-track li {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
   opacity: 0;
-  transition: opacity 0.4s ease, transform 0.3s ease;
 }
 
-.work-item-desktop-hidden img {
-  aspect-ratio: 16 / 9;
-}
-
-.work-item img.is-loaded {
+.reel-track li.is-current {
   opacity: 1;
 }
 
-.work-item:hover img {
-  transform: scale(1.03);
+.reel-track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.work-item-cta {
+.hire-cta {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1;
+  gap: 1.25rem;
   border: 1px dashed var(--border);
   border-radius: 6px;
   padding: 1.5rem;
-  color: var(--text-dim);
+  color: var(--text);
   text-decoration: none;
   text-align: center;
   background-color: rgba(255, 255, 255, 0.04);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 22%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
   background-position: center;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
-:root.light .work-item-cta {
+:root.light .hire-cta {
   background-color: rgba(0, 0, 0, 0.04);
 }
 
-.work-item-cta:hover {
-  border-color: var(--text-dim);
-  color: var(--text);
+.hire-text {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: var(--lh-snug);
 }
 
-.work-item-cta .cta-text {
-  font-size: 16px;
+.hire-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-caps);
   line-height: var(--lh-snug);
-  letter-spacing: var(--ls-normal);
-  max-width: 24ch;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hire-cta:hover {
+  border-color: var(--text-dim);
+}
+
+.hire-cta:hover .hire-button {
+  background-color: #DC143C;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .hire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Keep the cursors clear of the text on a smaller tile. */
+  .hire-cta .wc-cursor:nth-child(1) {
+    top: 7%;
+  }
+
+  .hire-cta .wc-cursor:nth-child(2) {
+    top: 11%;
+  }
+}
+
+/* No cuts: the same tile becomes a strip you swipe or scroll yourself. */
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .reel-track {
+    display: flex;
+  }
+
+  .reel-track li {
+    flex: 0 0 100%;
+    opacity: 1;
+    scroll-snap-align: start;
+  }
 }
 
 /* ── FigJam-style collaborator cursors on the CTA tile ── */
@@ -512,6 +575,12 @@ main {
   border-bottom: 1px solid var(--border);
 }
 
+/* Page sections read as labels, not titles. 20px bold keeps crimson legible on both themes. */
+.section > .section-heading {
+  font-size: 20px;
+  color: #DC143C;
+}
+
 .stack-icons {
   display: flex;
   flex-wrap: wrap;
@@ -604,15 +673,13 @@ main {
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
   position: relative;
   transition: padding 0.25s ease, opacity 0.15s ease;
 }
 
-.experience-item .item-logo,
-.experience-item .item-logo-fallback {
+.experience-item .item-logo {
   transition: transform 0.25s ease;
 }
 
@@ -620,8 +687,7 @@ a.experience-item:hover {
   padding-left: 0.5rem;
 }
 
-a.experience-item:hover .item-logo,
-a.experience-item:hover .item-logo-fallback {
+a.experience-item:hover .item-logo {
   transform: scale(1.05);
 }
 
@@ -635,28 +701,10 @@ a.experience-item:hover .item-logo-fallback {
   min-width: 0;
 }
 
-.experience-item:first-child {
-  border-top: 1px solid var(--border);
-}
-
 .item-logo {
   width: 48px;
   height: 48px;
   object-fit: contain;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.item-logo-fallback {
-  width: 48px;
-  height: 48px;
-  background: var(--text-dim);
-  color: var(--bg);
-  font-size: var(--fs-body);
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   border-radius: 4px;
   flex-shrink: 0;
 }
@@ -697,46 +745,9 @@ a.experience-item:hover .item-logo-fallback {
   order: 2;
 }
 
-.item-name {
-  font-size: var(--fs-body);
-  font-weight: 700;
-  letter-spacing: var(--ls-normal);
-  color: var(--text);
-  line-height: var(--lh-snug);
-  flex-shrink: 0;
-  order: 1;
-}
 
-.item-description {
-  font-size: var(--fs-body);
-  font-weight: 400;
-  letter-spacing: var(--ls-normal);
-  line-height: var(--lh-snug);
-  color: var(--text-dim);
-  order: 3;
-  flex-basis: 100%;
-}
 
-.item-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: var(--fs-meta);
-  font-weight: 400;
-  letter-spacing: var(--ls-normal);
-  line-height: var(--lh-snug);
-  color: var(--success);
-  white-space: nowrap;
-  flex-shrink: 0;
-  margin-left: auto;
-  order: 2;
-}
 
-.item-badge-icon {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-}
 
 /* ── Footer ──────────────────────────────────── */
 footer {
@@ -917,8 +928,7 @@ body {
     gap: 0.15rem;
   }
 
-  .item-logo,
-  .item-logo-fallback {
+  .item-logo {
     width: 40px;
     height: 40px;
   }
@@ -940,17 +950,6 @@ body {
     text-align: left;
   }
 
-  .side-quest-text.item-text {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.75rem;
-    row-gap: 0.25rem;
-  }
-
-  .works-grid {
-    grid-template-columns: 1fr;
-  }
 
   .footer-cta {
     flex: 0 0 50%;
@@ -976,10 +975,6 @@ body {
   .stack-icon svg {
     width: 26px;
     height: 26px;
-  }
-
-  .work-item-desktop-hidden {
-    display: none;
   }
 
   .list-header {

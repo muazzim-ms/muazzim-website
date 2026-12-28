@@ -1,0 +1,120 @@
+/* ── Side quest tiles ────────────────────────── */
+/* Real footage from each product; everything around it is ours. */
+.quests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.quest {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.quest-main { grid-column: 1 / -1; }
+
+.quest-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The clips are recorded at these proportions. */
+.quest-clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--border);
+}
+
+.quest-main .quest-clip {
+  aspect-ratio: 1468 / 798;
+}
+
+.quest-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem 1rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.quest-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+}
+
+.quest-description {
+  font-size: 13px;
+  line-height: var(--lh-relaxed);
+  color: var(--text-dim);
+  max-width: 62ch;
+  text-wrap: pretty;
+  transition: color 0.15s ease;
+}
+
+.quest-extra {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: var(--lh-snug);
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.quest-link:focus-visible,
+.quest-extra:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .quest:hover {
+    border-color: var(--text);
+  }
+
+  .quest:hover .quest-caption,
+  .quest:hover .quest-extra {
+    background-color: var(--text);
+    color: var(--bg);
+  }
+
+  .quest:hover .quest-description,
+  .quest:hover .quest-extra {
+    color: color-mix(in srgb, var(--bg) 75%, transparent);
+  }
+
+  .quest:hover .quest-extra {
+    border-top-color: color-mix(in srgb, var(--bg) 20%, transparent);
+  }
+
+  .quest .quest-extra:hover {
+    color: var(--bg);
+  }
+
+  .quest-link:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 700px) {
+  .quests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
