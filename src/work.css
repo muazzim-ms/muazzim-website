@@ -1,5 +1,6 @@
 /* ── Experience: always-open detail ──────────── */
 .experience-entry {
+  padding: 2rem 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -8,11 +9,7 @@
 }
 
 .work-detail {
-  padding: 0.35rem 0 1.25rem 4rem;
-}
-
-.experience-entry:has(.highlights) .work-detail {
-  padding-bottom: 2.25rem;
+  padding: 0.5rem 0 0 4rem;
 }
 
 .work-summary {
@@ -386,8 +383,12 @@ html.has-dialog {
 }
 
 @media (max-width: 700px) {
+  .experience-entry {
+    padding: 1.75rem 0;
+  }
+
   .work-detail {
-    padding-left: 0;
+    padding: 0.6rem 0 0;
   }
 
   .highlights {
