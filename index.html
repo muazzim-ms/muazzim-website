@@ -25,6 +25,8 @@
 
     <link rel="canonical" href="https://muazzim.com/" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/work.css" />
+    <link rel="stylesheet" href="/src/side-quest.css" />
   </head>
   <body>
 
@@ -73,78 +75,92 @@
       </div>
 
       <div class="list-header">
-        <a class="tab-btn is-active" href="#experience" data-target="experience">Experience</a>
+        <a class="tab-btn is-active" href="#works" data-target="works">Works</a>
         <span class="tab-divider">/</span>
-        <a class="tab-btn" href="#works" data-target="works">Works</a>
+        <a class="tab-btn" href="#side-quest" data-target="side-quest">Side Quest</a>
         <a href="/" class="tabs-logo theme-toggle-trigger" aria-label="Toggle theme">
           <img class="logo-dark" src="/logo-dark.png" alt="Muazzim logo" />
           <img class="logo-light" src="/logo-light.webp" alt="Muazzim logo" />
         </a>
       </div>
 
-      <section id="experience" class="section">
+      <section id="works" class="section">
       <ul class="experience-list" id="experience-list">
 
-        <a class="experience-item" href="https://rekakod.com" target="_blank" rel="noopener">
-          <img class="item-logo" src="/logos/rekakod.png" alt="Rekakod">
-          <div class="item-text">
-            <span class="item-company">Rekakod</span>
-            <span class="item-role">Co-Founder, UX Consultant</span>
-            <span class="item-period">2021 – Present</span>
-          </div>
-        </a>
+        <li class="experience-entry" data-work="rekakod">
+          <a class="experience-item" href="https://rekakod.com" target="_blank" rel="noopener">
+            <img class="item-logo" src="/logos/rekakod.png" alt="Rekakod">
+            <div class="item-text">
+              <span class="item-company">Rekakod</span>
+              <span class="item-role">Co-Founder, UX Consultant</span>
+              <span class="item-period">2021 – Present</span>
+            </div>
+          </a>
+        </li>
 
-        <a class="experience-item" href="https://caterspot.com" target="_blank" rel="noopener">
-          <img class="item-logo" src="/logos/caterspot.jpeg" alt="CaterSpot">
-          <div class="item-text">
-            <span class="item-company">CaterSpot</span>
-            <span class="item-role">Senior Product Designer</span>
-            <span class="item-period">2024 – 2026</span>
-          </div>
-        </a>
+        <li class="experience-entry" data-work="caterspot">
+          <a class="experience-item" href="https://caterspot.com" target="_blank" rel="noopener">
+            <img class="item-logo" src="/logos/caterspot.jpeg" alt="CaterSpot">
+            <div class="item-text">
+              <span class="item-company">CaterSpot</span>
+              <span class="item-role">Senior Product Designer</span>
+              <span class="item-period">2024 – 2026</span>
+            </div>
+          </a>
+        </li>
 
-        <a class="experience-item" href="https://lottiefiles.com" target="_blank" rel="noopener">
-          <img class="item-logo" src="/logos/lottiefiles.png" alt="LottieFiles">
-          <div class="item-text">
-            <span class="item-company">LottieFiles</span>
-            <span class="item-role">Product Designer (Design Systems)</span>
-            <span class="item-period">2022 – 2024</span>
-          </div>
-        </a>
+        <li class="experience-entry" data-work="lottiefiles">
+          <a class="experience-item" href="https://lottiefiles.com" target="_blank" rel="noopener">
+            <img class="item-logo" src="/logos/lottiefiles.png" alt="LottieFiles">
+            <div class="item-text">
+              <span class="item-company">LottieFiles</span>
+              <span class="item-role">Product Designer (Design Systems)</span>
+              <span class="item-period">2022 – 2024</span>
+            </div>
+          </a>
+        </li>
 
-        <li class="experience-item">
-          <img class="item-logo" src="/logos/vanna.png" alt="Vanna">
-          <div class="item-text">
-            <span class="item-company">Vanna</span>
-            <span class="item-role">Senior UI/UX Designer</span>
-            <span class="item-period">2020 – 2022</span>
+        <li class="experience-entry" data-work="vanna">
+          <div class="experience-item">
+            <img class="item-logo" src="/logos/vanna.png" alt="Vanna">
+            <div class="item-text">
+              <span class="item-company">Vanna</span>
+              <span class="item-role">Senior UI/UX Designer</span>
+              <span class="item-period">2020 – 2022</span>
+            </div>
           </div>
         </li>
 
-        <a class="experience-item" href="https://www.dyson.my/" target="_blank" rel="noopener">
-          <img class="item-logo" src="/logos/dyson.png" alt="Dyson">
-          <div class="item-text">
-            <span class="item-company">Dyson</span>
-            <span class="item-role">Senior Web Developer</span>
-            <span class="item-period">2018 – 2020</span>
-          </div>
-        </a>
+        <li class="experience-entry" data-work="dyson">
+          <a class="experience-item" href="https://www.dyson.my/" target="_blank" rel="noopener">
+            <img class="item-logo" src="/logos/dyson.png" alt="Dyson">
+            <div class="item-text">
+              <span class="item-company">Dyson</span>
+              <span class="item-role">Senior Web Developer</span>
+              <span class="item-period">2018 – 2020</span>
+            </div>
+          </a>
+        </li>
 
-        <li class="experience-item">
-          <img class="item-logo" src="/logos/paytern.jpg" alt="Paytern">
-          <div class="item-text">
-            <span class="item-company">Paytern</span>
-            <span class="item-role">UI/UX Developer</span>
-            <span class="item-period">2016 – 2017</span>
+        <li class="experience-entry" data-work="paytern">
+          <div class="experience-item">
+            <img class="item-logo" src="/logos/paytern.jpg" alt="Paytern">
+            <div class="item-text">
+              <span class="item-company">Paytern</span>
+              <span class="item-role">UI/UX Developer</span>
+              <span class="item-period">2016 – 2017</span>
+            </div>
           </div>
         </li>
 
-        <li class="experience-item">
-          <img class="item-logo" src="/logos/kuhosu.png" alt="Kuhosu">
-          <div class="item-text">
-            <span class="item-company">Kuhosu Studio</span>
-            <span class="item-role">Lead Developer &amp; Trainer</span>
-            <span class="item-period">2015 – 2016</span>
+        <li class="experience-entry" data-work="kuhosu">
+          <div class="experience-item">
+            <img class="item-logo" src="/logos/kuhosu.png" alt="Kuhosu">
+            <div class="item-text">
+              <span class="item-company">Kuhosu Studio</span>
+              <span class="item-role">Lead Developer &amp; Trainer</span>
+              <span class="item-period">2015 – 2016</span>
+            </div>
           </div>
         </li>
 
@@ -199,92 +215,99 @@
         </div>
       </section>
 
-      <section id="works" class="section">
-        <h2 class="section-heading">Works</h2>
-        <div class="works-grid" id="works-list">
-          <figure class="work-item">
-            <img data-src="/works/tellandgo.webp" width="1080" height="1080" alt="tellandgo — AI travel planning" />
-          </figure>
-          <figure class="work-item">
-            <img data-src="/works/colourful-resort.webp" width="1080" height="1080" alt="Colourful Resort — hotel management platform" />
-          </figure>
-          <figure class="work-item">
-            <img data-src="/works/samara.webp" width="2048" height="2048" alt="Samara Management Solutions — training & consultancy" />
-          </figure>
-          <figure class="work-item">
-            <img data-src="/works/sulaiman-plantation.webp" width="2048" height="2048" alt="Sulaiman Plantation — sustainable agriculture" />
-          </figure>
-          <figure class="work-item">
-            <img data-src="/works/trsentuh.webp" width="1080" height="1080" alt="trSentuh — gifting brand" />
-          </figure>
-          <figure class="work-item work-item-desktop-hidden">
-            <img data-src="/works/mycorps.webp" width="2048" height="1152" alt="MyCorps Alumni — youth volunteering program" />
-          </figure>
-          <figure class="work-item work-item-desktop-hidden">
-            <img data-src="/works/pautm.webp" width="2048" height="1152" alt="Persatuan Alumni UTM Kedah/Perlis" />
-          </figure>
-          <a id="works-cta" class="work-item-cta" href="https://cal.com/muazzim/intro" target="_blank" rel="noopener">
-            <span class="cta-text">Have project in mind?<br>Let's chat</span>
+      <section id="side-quest" class="section">
+        <h2 class="section-heading">Side Quest</h2>
+        <div class="quests">
+
+          <article class="quest quest-main">
+            <a class="quest-link" href="https://bolatepuk.com" target="_blank" rel="noopener">
+              <video class="quest-clip" data-clip src="/side-quest/bola-tepuk.mp4" poster="/side-quest/bola-tepuk.webp" width="1468" height="798" muted loop playsinline preload="none" aria-label="Bola Tepuk gameplay: a free kick curls around the wall and into the net"></video>
+              <span class="quest-caption">
+                <span class="quest-name">Bola Tepuk<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="quest-description">The Malaysian paper football table toy, rebuilt as a 3D game. Play the CPU or a friend.</span>
+              </span>
+            </a>
+          </article>
+
+          <article class="quest">
+            <a class="quest-link" href="https://gunt.ing" target="_blank" rel="noopener">
+              <video class="quest-clip" data-clip src="/side-quest/gunting.mp4" poster="/side-quest/gunting.webp" width="960" height="720" muted loop playsinline preload="none" aria-label="Browsing barbershops in Alor Setar on gunt.ing"></video>
+              <span class="quest-caption">
+                <span class="quest-name">gunt.ing<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="quest-description">Find and book a barber in Malaysia. Shops run their bookings, queue and POS on the same system.</span>
+              </span>
+            </a>
+            <a class="quest-extra" href="https://gunt.ing/for-business" target="_blank" rel="noopener">See it for business</a>
+          </article>
+
+          <article class="quest">
+            <a class="quest-link" href="https://buatbaik.my" target="_blank" rel="noopener">
+              <video class="quest-clip" data-clip src="/side-quest/buatbaik.mp4" poster="/side-quest/buatbaik.webp" width="960" height="720" muted loop playsinline preload="none" aria-label="Switching between verified charities on BuatBaik.my"></video>
+              <span class="quest-caption">
+                <span class="quest-name">BuatBaik.my<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="quest-description">Verified Malaysian charities, with the details you need to donate directly.</span>
+              </span>
+            </a>
+          </article>
+
+          <article class="quest">
+            <a class="quest-link" href="https://luukis.com" target="_blank" rel="noopener">
+              <video class="quest-clip" data-clip src="/side-quest/luukis.mp4" poster="/side-quest/luukis.webp" width="960" height="720" muted loop playsinline preload="none" aria-label="Paper drawings moving around a world in Luukis"></video>
+              <span class="quest-caption">
+                <span class="quest-name">Luukis<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="quest-description">Kids draw on real paper, snap a photo, and play with the drawing as a sticker in little worlds.</span>
+              </span>
+            </a>
+          </article>
+
+          <article class="quest">
+            <a class="quest-link" href="https://klikitgame.com" target="_blank" rel="noopener">
+              <video class="quest-clip" data-clip src="/side-quest/klik-it.mp4" poster="/side-quest/klik-it.webp" width="960" height="720" muted loop playsinline preload="none" aria-label="3D fidget keypads being pressed in Klik it!"></video>
+              <span class="quest-caption">
+                <span class="quest-name">Klik it!<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                <span class="quest-description">A pocket fidget clicker with 3D keys to build yourself, plus seven mini-games.</span>
+              </span>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="work-with-me" class="section">
+        <h2 class="section-heading">Work With Me</h2>
+        <p class="hire-intro">Some of the products and websites I've designed for clients at <a href="https://rekakod.com" target="_blank" rel="noopener">Rekakod</a>.</p>
+        <div class="hire">
+          <div class="reel">
+            <ul class="reel-track">
+              <li><img data-src="/works/tellandgo.webp" width="1080" height="1080" alt="tellandgo — AI travel planning" /></li>
+              <li><img data-src="/works/colourful-resort.webp" width="1080" height="1080" alt="Colourful Resort — hotel management platform" /></li>
+              <li><img data-src="/works/mycorps.webp" width="2048" height="1152" alt="MyCorps Alumni — youth volunteering program" /></li>
+              <li><img data-src="/works/samara.webp" width="2048" height="2048" alt="Samara Management Solutions — training &amp; consultancy" /></li>
+              <li><img data-src="/works/trsentuh.webp" width="1080" height="1080" alt="trSentuh — gifting brand" /></li>
+              <li><img data-src="/works/sulaiman-plantation.webp" width="2048" height="2048" alt="Sulaiman Plantation — sustainable agriculture" /></li>
+              <li><img data-src="/works/pautm.webp" width="2048" height="1152" alt="Persatuan Alumni UTM Kedah/Perlis" /></li>
+            </ul>
+          </div>
+          <a id="works-cta" class="hire-cta" href="https://cal.com/muazzim/intro" target="_blank" rel="noopener">
+            <span class="hire-text">Have project in mind?</span>
+            <span class="hire-button">Let's chat</span>
             <span class="wc-layer" aria-hidden="true">
-              <span class="wc-cursor wc-cursor-chat" style="--wc-x: 13%; --wc-y: 21%; --wc-color: #2D9CDB" data-from-x="-150" data-from-y="-95">
+              <span class="wc-cursor wc-cursor-chat" style="--wc-x: 13%; --wc-y: 11%; --wc-color: #2D9CDB" data-from-x="-150" data-from-y="-95">
                 <svg class="wc-arrow" viewBox="0 0 14 16" fill="none"><path d="M1 1 L12.8 9.3 Q5.4 9.3 3.1 16 Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" stroke-linejoin="round" /></svg>
                 <span class="wc-tag wc-name">Firdaus</span>
                 <span class="wc-tag wc-bubble"><span class="wc-typed"></span><span class="wc-caret"></span></span>
               </span>
-              <span class="wc-cursor" style="--wc-x: 62%; --wc-y: 29%; --wc-color: #7C5CFF" data-from-x="165" data-from-y="-115">
+              <span class="wc-cursor" style="--wc-x: 62%; --wc-y: 19%; --wc-color: #7C5CFF" data-from-x="165" data-from-y="-115">
                 <svg class="wc-arrow" viewBox="0 0 14 16" fill="none"><path d="M1 1 L12.8 9.3 Q5.4 9.3 3.1 16 Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" stroke-linejoin="round" /></svg>
                 <span class="wc-tag">Irfan</span>
               </span>
-              <span class="wc-cursor" style="--wc-x: 45%; --wc-y: 65%; --wc-color: #DC143C" data-from-x="-135" data-from-y="155">
+              <span class="wc-cursor" style="--wc-x: 60%; --wc-y: 76%; --wc-color: #DC143C" data-from-x="-135" data-from-y="155">
                 <svg class="wc-arrow" viewBox="0 0 14 16" fill="none"><path d="M1 1 L12.8 9.3 Q5.4 9.3 3.1 16 Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" stroke-linejoin="round" /></svg>
                 <span class="wc-tag">Muazzim</span>
               </span>
             </span>
           </a>
         </div>
-      </section>
-
-      <section id="side-quest" class="section">
-        <h2 class="section-heading">Side Quest</h2>
-        <ul class="experience-list" id="side-quest-list">
-
-          <a class="experience-item" href="https://gunt.ing" target="_blank" rel="noopener">
-            <span class="item-logo-fallback">G</span>
-            <div class="item-text side-quest-text">
-              <span class="item-name">Gunt.ing</span>
-              <span class="item-badge">
-                <svg class="item-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Shipped
-              </span>
-              <span class="item-description">Directory of barbershop and salon in Malaysia</span>
-            </div>
-          </a>
-
-          <a class="experience-item" href="https://gunt.ing/for-business" target="_blank" rel="noopener">
-            <span class="item-logo-fallback">G</span>
-            <div class="item-text side-quest-text">
-              <span class="item-name">Gunt.ing For Business</span>
-              <span class="item-badge">
-                <svg class="item-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Shipped
-              </span>
-              <span class="item-description">Barbershop management system - booking, queue, POS and more</span>
-            </div>
-          </a>
-
-          <a class="experience-item" href="https://buatbaik.my" target="_blank" rel="noopener">
-            <span class="item-logo-fallback">B</span>
-            <div class="item-text side-quest-text">
-              <span class="item-name">BuatBaik.my</span>
-              <span class="item-badge">
-                <svg class="item-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Shipped
-              </span>
-              <span class="item-description">Directory of charity organisations in Malaysia</span>
-            </div>
-          </a>
-
-        </ul>
       </section>
 
       <section id="connect" class="section">
@@ -310,6 +333,19 @@
         </div>
       </section>
     </main>
+
+    <dialog id="case-study" class="case-study" aria-labelledby="case-title">
+      <div class="case-bar">
+        <div class="case-bar-title"></div>
+        <button class="case-close" type="button" aria-label="Close case study">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="case-scroll">
+        <nav class="case-nav" aria-label="Case study sections"></nav>
+        <div class="case-body"></div>
+      </div>
+    </dialog>
 
     <footer>
       <div class="footer-status">
