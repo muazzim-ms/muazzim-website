@@ -672,11 +672,10 @@ main {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.7rem 0;
   text-decoration: none;
   color: inherit;
   position: relative;
-  transition: padding 0.25s ease, opacity 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
 .experience-item .item-logo {
