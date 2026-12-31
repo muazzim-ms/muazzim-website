@@ -68,15 +68,19 @@ Object.entries(work).forEach(([key, job]) => {
   if (highlights.length) {
     const grid = el('div', 'highlights')
     highlights.forEach((h) => {
-      cases.set(h.slug, { ...h, job })
       const card = el('a', 'highlight')
-      card.href = `#case/${h.slug}`
-      card.setAttribute('aria-haspopup', 'dialog')
+      if (h.href) {
+        Object.assign(card, { href: h.href, target: '_blank', rel: 'noopener' })
+      } else {
+        cases.set(h.slug, { ...h, job })
+        card.href = `#case/${h.slug}`
+        card.setAttribute('aria-haspopup', 'dialog')
+      }
 
       const title = el('span', 'highlight-title')
       title.append(el('span', 'highlight-name', h.title))
       title.insertAdjacentHTML('beforeend',
-        '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+        `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="${h.href ? 'M7 17 17 7M8 7h9v9' : 'M5 12h14M13 6l6 6-6 6'}"/></svg>`)
 
       card.append(renderMedia(h.media), title, el('span', 'highlight-role', h.role))
       grid.append(card)
