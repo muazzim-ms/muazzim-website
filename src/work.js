@@ -1,9 +1,6 @@
 import { playInView } from './clips.js'
 import { work } from './work-content.js'
 
-// Unfinished highlights stay hidden. Set to import.meta.env.DEV to see their
-// placeholders while running locally.
-const SHOW_DRAFTS = false
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function el(tag, className, text) {
@@ -54,13 +51,10 @@ Object.entries(work).forEach(([key, job]) => {
   const entry = document.querySelector(`[data-work="${key}"]`)
   if (!entry) return
 
-  const highlights = job.highlights.filter((h) => SHOW_DRAFTS || !h.draft)
-  const summary = job.summary ?? (SHOW_DRAFTS
-    ? highlights.length
-      ? `Placeholder. What ${job.name} does, what you owned there, and one result. Two or three sentences.`
-      : `Placeholder. One sentence on what you did at ${job.name}.`
-    : null)
-  if (!summary && !highlights.length) return
+  const { summary } = job
+  const highlights = job.highlights.filter((h) => !h.wip)
+  const upcoming = job.highlights.filter((h) => h.wip)
+  if (!summary && !job.highlights.length) return
 
   const detail = el('div', 'work-detail')
   if (summary) detail.append(el('p', 'work-summary', summary))
@@ -69,7 +63,8 @@ Object.entries(work).forEach(([key, job]) => {
     const grid = el('div', 'highlights')
     highlights.forEach((h) => {
       const card = el('a', 'highlight')
-      if (h.href) {
+      const live = h.href && !h.problem
+      if (live) {
         Object.assign(card, { href: h.href, target: '_blank', rel: 'noopener' })
       } else {
         cases.set(h.slug, { ...h, job })
@@ -80,12 +75,23 @@ Object.entries(work).forEach(([key, job]) => {
       const title = el('span', 'highlight-title')
       title.append(el('span', 'highlight-name', h.title))
       title.insertAdjacentHTML('beforeend',
-        `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="${h.href ? 'M7 17 17 7M8 7h9v9' : 'M5 12h14M13 6l6 6-6 6'}"/></svg>`)
+        `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="${live ? 'M7 17 17 7M8 7h9v9' : 'M5 12h14M13 6l6 6-6 6'}"/></svg>`)
 
       card.append(renderMedia(h.media), title, el('span', 'highlight-role', h.role))
       grid.append(card)
     })
     detail.append(grid)
+  }
+
+  // Projects without a case study yet: named, but nothing to open.
+  if (upcoming.length) {
+    const list = el('ul', 'upcoming')
+    list.style.setProperty('--count', upcoming.length)
+    list.append(...upcoming.map((h) => el('li', 'upcoming-tile', h.title)))
+    detail.append(
+      el('p', 'upcoming-label', highlights.length ? 'More highlights, in progress' : 'Highlights, in progress'),
+      list,
+    )
   }
   entry.append(detail)
 })
@@ -112,6 +118,27 @@ function metaItem(label, values) {
   return wrap
 }
 
+// Reuses the icons in the Stack section. A tool without one is written out.
+function toolsItem(tools) {
+  const wrap = metaItem('Tools', [])
+  const list = el('dd', 'case-tools')
+  ;[].concat(tools).forEach((name) => {
+    const icon = document.querySelector(`#stack [aria-label="${CSS.escape(name)}"]`)?.cloneNode(true)
+    if (icon) icon.title = name
+    list.append(icon || el('span', null, name))
+  })
+  wrap.append(list)
+  return wrap
+}
+
+function liveLink(study) {
+  const link = el('a', 'case-link', `Open ${study.title}`)
+  Object.assign(link, { href: study.href, target: '_blank', rel: 'noopener' })
+  link.insertAdjacentHTML('beforeend',
+    '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>')
+  return link
+}
+
 function renderCase(study) {
   bar.replaceChildren()
   const logo = el('img')
@@ -128,24 +155,35 @@ function renderCase(study) {
     section.dataset.section = id
 
     if (id === 'overview') {
-      const title = el('h2', 'case-title', study.title)
+      const title = el('h2', 'case-title', study.headline || study.title)
       title.id = 'case-title'
       const meta = el('dl', 'case-meta')
       meta.append(
         metaItem('Context', study.context),
         metaItem('Year', study.year),
         metaItem('Team', study.team),
-        metaItem('Tools', study.tools),
+        toolsItem(study.tools),
       )
       section.append(title, renderMedia(study.media), meta)
+      if (study.href) section.append(liveLink(study))
     } else {
       const part = study[id]
       section.append(
         el('h3', 'section-heading', label),
         el('p', 'case-claim', part.claim),
-        el('p', 'case-text', part.body),
+        ...[part.body].flat().map((text) => el('p', 'case-text', text)),
       )
       if (part.media) section.append(renderMedia(part.media))
+      part.parts?.forEach((item) => {
+        const block = el('div', 'case-part')
+        block.append(
+          el('h4', 'case-part-title', item.title),
+          el('p', 'case-text', item.body),
+          renderMedia(item.media),
+        )
+        section.append(block)
+      })
+      if (id === 'impact' && study.href) section.append(liveLink(study))
     }
     body.append(section)
 
