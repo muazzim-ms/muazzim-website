@@ -19,6 +19,10 @@
 //   }
 //
 //   `media` also accepts a still: { image: '/work/still.webp', alt: '…' }
+//
+// - A highlight with an `href` opens that live project instead of a case study.
+//   It only needs title, role, media and href. Remove the href once the case
+//   study is written.
 
 const draft = (slug) => ({
   slug,
@@ -52,7 +56,20 @@ export const work = {
     name: 'Rekakod',
     logo: '/logos/rekakod.png',
     summary: 'UX consulting for growing companies and agencies, with clients in oil & gas, utilities, agrotech and AI. Also teaching Malaysian designers through YouTube and bootcamps.',
-    highlights: [draft('rekakod-1'), draft('rekakod-2')],
+    highlights: [
+      {
+        slug: 'telaga',
+        title: 'Telaga',
+        role: 'A production dashboard for offshore oil and gas teams, with an AI assistant that flags problems and suggests next steps. Redesigned from client work as a working prototype with fictional data.',
+        href: 'https://telaga-ai.rekakodstudio.com',
+        media: {
+          video: '/work/telaga.mp4',
+          poster: '/work/telaga.webp',
+          alt: 'Telaga in use: the overview, an urgent alert, the well map, tasks and the pipeline network',
+        },
+      },
+      draft('rekakod-2'),
+    ],
   },
   caterspot: {
     name: 'CaterSpot',

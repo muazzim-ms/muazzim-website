@@ -47,6 +47,12 @@
   transition: border-color 0.2s ease;
 }
 
+/* On its own, a clip shows its whole picture. */
+.highlight:only-child .media-frame {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 .highlight:hover .media-frame {
   border-color: var(--text);
 }
