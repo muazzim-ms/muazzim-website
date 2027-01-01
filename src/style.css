@@ -412,6 +412,7 @@ main {
 }
 
 .hire-text {
+  text-wrap: balance;
   font-size: 20px;
   font-weight: 700;
   line-height: var(--lh-snug);
